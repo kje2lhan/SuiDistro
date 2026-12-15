@@ -86,13 +86,28 @@ getConn()
   │     └─ If SuiConnPref.pro available → merge extra driver properties
   │           (resolves "&suihome" token → actual Sui home directory)
   │
-  ├─ DriverManager.getConnection(url, props)
-  ├─ conn.setAutoCommit(false)
-  ├─ Sui.PutTmpProp2(...)   ← stores password in temp props (for reconnect)
-  ├─ conn.isValid(2)        ← 2-second validity check
+  ├─ ConnectTimeout.call(...)   ← worker thread, limited by SUI.CONNTIMEOUT
+  │     ├─ DriverManager.getConnection(url, props)
+  │     ├─ conn.setAutoCommit(false)
+  │     └─ conn.isValid(2)      ← 2-second validity check
+  ├─ Sui.PutTmpProp2(...)       ← stores password in temp props (for reconnect)
   │
   └─ [BigQuery only]  store in cache (refreshes TTL on every call)
 ```
+
+### Connect timeout (`SUI.CONNTIMEOUT`)
+
+A driver can block indefinitely while connecting, for example when a BigQuery web login is never completed. `getConn()` therefore runs the connect on a separate thread (`ConnectTimeout`) and gives up after a time limit, throwing an `SQLTimeoutException`.
+
+| Setting in `SuiSys.pro` | Meaning |
+|---|---|
+| `SUI.CONNTIMEOUT=90` | Limit in seconds. Default 90. `0` = no limit. |
+
+- The limit covers the whole web login, including the time spent typing a password or approving MFA.
+- If `getConn()` is called on the Swing event thread, a *Connecting* dialog with a countdown and a **Cancel** button appears after 0.7 seconds. The windows keep repainting meanwhile.
+- If the connection succeeds after Sui has given up, it is closed and not cached.
+- The validity check of a cached BigQuery connection is limited to 15 seconds; after that Sui reconnects.
+- The limit applies to connecting only, not to running queries.
 
 ### Connection preferences (`SuiConnPref.pro`)
 
