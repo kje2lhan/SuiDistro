@@ -91,6 +91,7 @@ nav:
       - Getting started:
           - Databases and drivers: databases.md
           - MySQL setup: MySQL.md
+          - AS/400 setup: AS400.md
           - Connection Manager: ConnManager.md
           - Credential handling: CredentialHandling.md
       - Working with SQL:
@@ -108,6 +109,7 @@ nav:
       - FAQ: faq.md
   - Release notes:
       - Changelog: Changelog.md
+      - "0.76A": ReleaseNotes-0.76A.md
       - "0.75Z": ReleaseNotes-0.75Z.md
       - "0.75Y": ReleaseNotes-0.75Y.md
       - "0.75X": ReleaseNotes-0.75X.md
