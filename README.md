@@ -10,7 +10,7 @@ MySQL, SQL Server, SQLite, H2, Derby and a handful of in-house JDBC sources, Sui
 is designed to be the one tool you keep open all the time.
 
 > Looking for what changed in the latest version? See the
-> [Sui 0.75Z release notes](docs/ReleaseNotes-0.75Z.md) — or the
+> [Sui 0.76A release notes](docs/ReleaseNotes-0.76A.md) — or the
 > [full version history](docs/Changelog.md).
 
 ---
@@ -57,6 +57,7 @@ is designed to be the one tool you keep open all the time.
 |---|---|
 | Named connection profiles + driver catalog + JDBC properties editor | [docs/ConnManager.md](docs/ConnManager.md) |
 | Connect Sui to MySQL — server and Connector/J downloads, driver setup, URL and troubleshooting | [docs/MySQL.md](docs/MySQL.md) |
+| Connect Sui to AS/400 (IBM i) — JTOpen driver setup, URL, driver properties and troubleshooting | [docs/AS400.md](docs/AS400.md) |
 | DB2 — common JDBC properties, SSL / TLS setup | [docs/ConnManager.md#db2--common-jdbc-properties](docs/ConnManager.md) |
 | BigQuery — OAuth setup, sessions, region selection | [docs/ConnManager.md#bigquery--common-jdbc-properties](docs/ConnManager.md) |
 | Query result window — filtering, sorting, freezing, diff-highlight, transpose, exports | [docs/QueryRepWindow.md](docs/QueryRepWindow.md) |
@@ -223,7 +224,8 @@ copied between machines as easily as any other text file.
 The release notes for each released version live in [docs/](docs/) and can be
 read individually:
 
-[0.75Z (current)](docs/ReleaseNotes-0.75Z.md) ·
+[0.76A (current)](docs/ReleaseNotes-0.76A.md) ·
+[0.75Z](docs/ReleaseNotes-0.75Z.md) ·
 [0.75Y](docs/ReleaseNotes-0.75Y.md) ·
 [0.75X](docs/ReleaseNotes-0.75X.md) ·
 [0.75V](docs/ReleaseNotes-0.75V.md) ·

@@ -1,5 +1,16 @@
 # suidev080
 
+### Sui 0.76A
+---------
+Full details: [ReleaseNotes-0.76A.md](ReleaseNotes-0.76A.md)
+- Bug fix: a stalled connect (e.g. a BigQuery web login that never completes) no longer hangs Sui. Connects time out after 90 seconds (`SUI.CONNTIMEOUT`, `0` = no limit)
+- New *Connecting* dialog with countdown and **Cancel** when a connect from the main window takes more than 0.7 seconds
+- A cached BigQuery connection that stops responding is replaced after 15 seconds; expired BigQuery connections are closed in the background
+- New **AS/400** (IBM i) driver and URL template; the JTOpen JAR is added separately on the *Driver / JAR* tab
+- F6 (columns), F7 (table statistics) and F8 (view definition) now work on AS/400 connections, also from the SQL Object Tree
+- Docs: setup guides for MySQL ([MySQL.md](MySQL.md)) and AS/400 ([AS400.md](AS400.md))
+- Version bump `0.75Z` → `0.76A`
+
 ### Sui 0.75Z
 ---------
 Full details: [ReleaseNotes-0.75Z.md](ReleaseNotes-0.75Z.md)
