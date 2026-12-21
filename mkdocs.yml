@@ -9,7 +9,8 @@ docs_dir: docs
 
 validation:
   nav:
-    omitted_files: warn
+    # New guides still appear in search even before they are added to navigation.
+    omitted_files: info
     not_found: warn
   links:
     not_found: warn
@@ -92,6 +93,7 @@ nav:
           - Databases and drivers: databases.md
           - MySQL setup: MySQL.md
           - AS/400 setup: AS400.md
+          - Oracle setup: Oracle.md
           - Connection Manager: ConnManager.md
           - Credential handling: CredentialHandling.md
       - Working with SQL:
@@ -109,26 +111,5 @@ nav:
       - FAQ: faq.md
   - Release notes:
       - Changelog: Changelog.md
-      - "0.76A": ReleaseNotes-0.76A.md
-      - "0.75Z": ReleaseNotes-0.75Z.md
-      - "0.75Y": ReleaseNotes-0.75Y.md
-      - "0.75X": ReleaseNotes-0.75X.md
-      - "0.75V": ReleaseNotes-0.75V.md
-      - "0.75U": ReleaseNotes-0.75U.md
-      - "0.75T": ReleaseNotes-0.75T.md
-      - "0.75S": ReleaseNotes-0.75S.md
-      - "0.75R": ReleaseNotes-0.75R.md
-      - "0.75Q": ReleaseNotes-0.75Q.md
-      - "0.75P": ReleaseNotes-0.75P.md
-      - "0.75O": ReleaseNotes-0.75O.md
-      - "0.75N": ReleaseNotes-0.75N.md
-      - "0.75M": ReleaseNotes-0.75M.md
-      - "0.75L": ReleaseNotes-0.75L.md
-      - "0.75K": ReleaseNotes-0.75K.md
-      - "0.75J": ReleaseNotes-0.75J.md
-      - "0.75G": ReleaseNotes-0.75G.md
-      - "0.75F": ReleaseNotes-0.75F.md
-      - "0.75C": ReleaseNotes-0.75C.md
-      - "0.75B": ReleaseNotes-0.75B.md
-      - "0.75A": ReleaseNotes-0.75A.md
+      # Versioned release notes are added by hooks/sui_version.py.
   - License: license.md
