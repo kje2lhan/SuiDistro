@@ -85,7 +85,9 @@ These fields are shown or hidden automatically depending on the selected driver:
 | **Port** | Same drivers; also always shown for BigQuery (defaults to 443) |
 | **Database** | Most drivers — the database or schema name to connect to |
 | **Project** | BigQuery only — your Google Cloud project ID |
-| **SID** | Oracle only — the Oracle System Identifier |
+| **Service name** | `Oracle-Service` driver only — the Oracle service name |
+| **TNS alias** | `Oracle-TNS` driver only — a name defined in `tnsnames.ora` |
+| **SID** | `Oracle-Thin` driver only — the Oracle System Identifier |
 
 SQLite and other file/URL-only drivers hide all four fields and let you type the JDBC
 URL directly instead.
@@ -244,6 +246,20 @@ Other generic examples:
 jdbc:postgresql.sslmode        = require
 jdbc:mariadb.connectTimeout    = 10000
 ```
+
+---
+
+### Property names that contain dots
+
+Sui normally takes the text after the last dot as the property name. Names that begin
+with `oracle.net.`, `oracle.jdbc.` or `javax.net.ssl.` are recognised as a whole:
+
+```
+jdbc:oracle.oracle.net.tns_admin = C:/oracle/network/admin
+```
+
+Here the prefix is `jdbc:oracle` and the property is `oracle.net.tns_admin`. See
+[Oracle.md](Oracle.md#5-tns-aliases-and-wallets).
 
 ---
 

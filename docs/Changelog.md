@@ -1,5 +1,16 @@
 # suidev080
 
+### Sui 0.76B
+---------
+Full details: [ReleaseNotes-0.76B.md](ReleaseNotes-0.76B.md)
+- **Oracle**: connect with a service name (`Oracle-Service`) or a TNS alias (`Oracle-TNS`), with wallet support
+- Oracle: encrypted connections can use the root certificates in Windows (`javax.net.ssl.trustStoreType` = `Windows-ROOT`)
+- F6 (columns), F7 (table space and size) and F8 (view definition) now work on Oracle connections, also from the SQL Object Tree
+- Bug fix: F3 finds Oracle tables when the schema is typed in lowercase
+- `SuiConnPref.pro`: property names that contain dots (e.g. `oracle.net.tns_admin`) are supported, and the longest matching URL prefix wins
+- Docs: guide for using Sui with Oracle ([Oracle.md](Oracle.md))
+- Version bump `0.76A` → `0.76B`
+
 ### Sui 0.76A
 ---------
 Full details: [ReleaseNotes-0.76A.md](ReleaseNotes-0.76A.md)

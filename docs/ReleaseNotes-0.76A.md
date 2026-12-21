@@ -42,7 +42,7 @@ SUI.CONNTIMEOUT=90
 - Connections made by the *SQL Compare* window (`SQLSeqComp`, Db2 only) do not
   go through `ConnDB` and have no limit.
 
-See [ConnDB.md](https://github.com/kje2lhan/SuiDistro/blob/main/docs/ConnDB.md#connect-timeout-suiconntimeout).
+See [ConnDB.md](ConnDB.md#connect-timeout-suiconntimeout).
 
 ---
 
